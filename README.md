@@ -10,17 +10,31 @@ Desarrollado con HTML5, CSS3, JavaScript y Bootstrap 5.3. PHP y MySQL quedan par
 
 ## Cómo ejecutarlo
 
-1. Copiar la carpeta `donacion-digital` dentro de `C:\xampp\htdocs\`.
-2. Iniciar Apache desde el panel de XAMPP.
+Requisitos: XAMPP (solo Apache, no se usa MySQL en este avance) y conexión a internet, porque
+Bootstrap se carga desde su CDN y las donaciones de ejemplo usan fotos en línea.
+
+1. Copiar la carpeta `donacion-digital` dentro de `C:\xampp\htdocs\`. En el ZIP de la entrega
+   está en `codigo/donacion-digital`; debe quedar `C:\xampp\htdocs\donacion-digital\index.html`.
+2. Iniciar Apache desde el panel de control de XAMPP.
 3. Abrir `http://localhost/donacion-digital/` en el navegador.
 
-También se puede abrir `index.html` directamente, pero con el servidor todas las páginas comparten los mismos datos.
+Sin XAMPP también se puede abrir `index.html` con doble clic en Chrome o Edge. En Firefox no se
+recomienda, porque cada página abierta como archivo guarda sus datos por separado.
 
 Credenciales de prueba:
 
 - Donante: `donante@demo.com` / `donor123`
 - Organización: `org@demo.com` / `org12345`
 - Administrador: `admin@donacion.com` / `admin123`
+
+Recorrido sugerido para probar el flujo completo:
+
+1. Iniciar sesión como donante y publicar una donación en Mis donaciones.
+2. Iniciar sesión como organización, buscarla en el Catálogo, abrir el detalle y solicitarla.
+   La solicitud aparece en Mis Solicitudes como Pendiente.
+3. Iniciar sesión como donante, ir a Solicitudes recibidas, aceptarla y marcarla como entregada.
+4. Iniciar sesión como administrador para ver el resumen, desactivar usuarios y gestionar categorías.
+   Un usuario desactivado ya no puede iniciar sesión.
 
 ## Estructura
 
