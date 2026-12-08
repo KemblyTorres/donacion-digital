@@ -1,0 +1,6 @@
+# configuración propia de cada computadora
+includes/config.local.php
+
+# fotografías subidas durante las pruebas
+uploads/*
+!uploads/.gitkeep
