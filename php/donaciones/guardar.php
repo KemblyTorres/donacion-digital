@@ -27,7 +27,7 @@ $extension = "";   // Extensión: se llena al validar la foto
 // Validaciones: se repiten en el servidor aunque el JS ya las haga
 $error = "";
 
-if ($titulo == "" || strlen($titulo) > 80) {
+if ($titulo == "" || mb_strlen($titulo) > 80) {   // mb_strlen: cuenta letras, no bytes (la ñ y las tildes ocupan 2 bytes)
     $error = "titulo";
 } else if ($categoria_id == "") {
     $error = "categoria";
@@ -45,7 +45,9 @@ if ($error == "" && $foto['error'] != 4) {
     // Extensión: la parte final del nombre (jpg, png...) en minúscula
     $extension = strtolower(pathinfo($foto['name'], PATHINFO_EXTENSION));
 
-    if ($foto['error'] != 0) {
+    if ($foto['error'] == 1 || $foto['error'] == 2) {   // 1 y 2: el archivo supera el límite de tamaño del servidor
+        $error = "fotopeso";
+    } else if ($foto['error'] != 0) {
         $error = "foto";
     } else if (!in_array($extension, array("jpg", "jpeg", "png"))) {
         $error = "fototipo";
