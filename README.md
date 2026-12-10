@@ -32,17 +32,20 @@ Pasos:
 4. Iniciar **Apache** desde el panel de control de XAMPP.
 5. Abrir `http://localhost/donacion-digital/` en el navegador.
 
-Credenciales de prueba:
+Usuarios de prueba (todos vienen en el script `sql/donacion_digital.sql`):
 
-| Rol | Correo | Contraseña |
+| Nombre | Rol | Correo | Contraseña | Estado |
+|---|---|---|---|---|
+| María González | Donante | `donante@demo.com` | `donor123` | Activo |
+| Carlos Méndez | Donante | `carlos@demo.com` | `donor123` | Activo |
+| Ana Rodríguez | Donante | `ana@demo.com` | `donor123` | Activo |
+| Roberto Torres | Donante | `roberto@demo.com` | `donor123` | Inactivo |
+| Fundación Esperanza | Organización | `org@demo.com` | `org12345` | Activo |
+| Banco de Alimentos | Organización | `banco@demo.com` | `org12345` | Activo |
+| Hogar San Martín | Organización | `hogar@demo.com` | `org12345` | Inactivo |
+| Administrador | Administrador | `admin@donacion.com` | `admin123` | Activo |
 
-| Donante | `donante@demo.com` | `donor123` |
-| Organización | `org@demo.com` | `org12345` |
-| Administrador | `admin@donacion.com` | `admin123` |
-
-También existen otros usuarios de prueba: donantes `carlos@demo.com` y `ana@demo.com` (contraseña
-`donor123`), organización `banco@demo.com` (contraseña `org12345`), y las cuentas desactivadas
-`roberto@demo.com` y `hogar@demo.com`, que no pueden iniciar sesión.
+Las cuentas en estado Inactivo no pueden iniciar sesión.
 
 Recorrido sugerido para probar el flujo completo:
 
@@ -106,7 +109,7 @@ Grupo 3, SC-502 Ambiente Web Cliente/Servidor, Universidad Fidélitas.
 ## Mapa del sitio
 
 | Módulo | Páginas |
-
+|---|---|
 | Inicio | `index.php` |
 | Acceso | `registro.php`, `login.php` |
 | Donaciones | `catalogo.php` (búsqueda y filtros), `detalle-donacion.php` (detalle y solicitud) |
@@ -120,4 +123,5 @@ Grupo 3, SC-502 Ambiente Web Cliente/Servidor, Universidad Fidélitas.
 - Oracle. (s.f.). *MySQL 8.0 Reference Manual*. https://dev.mysql.com/doc/refman/8.0/en/
 - Bootstrap. (s.f.). *Bootstrap v5.3*. https://getbootstrap.com/docs/5.3/
 - Bootstrap. (s.f.). *Modal*. Bootstrap v5.3. https://getbootstrap.com/docs/5.3/components/modal/
+- Mozilla. (s.f.). *MDN Web Docs*. https://developer.mozilla.org/es/
 - Apache Friends. (s.f.). *XAMPP*. https://www.apachefriends.org/
