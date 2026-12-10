@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("gridDonaciones") != null) {
         mostrarCatalogo();
 
-        
         document.getElementById("inputBuscar").addEventListener("input", mostrarCatalogo);
         document.getElementById("selectCategoria").addEventListener("change", mostrarCatalogo);
         document.getElementById("selectProvincia").addEventListener("change", mostrarCatalogo);
@@ -45,12 +44,17 @@ function mostrarCatalogo() {
                     descripcion = descripcion.substring(0, 85) + '...';
                 }
 
+                let etiquetaSolicitada = '';
+                if (d.estado === 'Solicitada') {
+                    etiquetaSolicitada = ' <span class="badge bg-warning text-dark">Con solicitudes</span>';
+                }
+
                 html +=
                     '<div class="col-12 col-sm-6 col-lg-4 col-xl-4">' +
                         '<article class="card h-100 card-donacion shadow-sm rounded-3 overflow-hidden border-0">' +
                             fotoHtml +
                             '<div class="card-body d-flex flex-column">' +
-                                '<span class="badge bg-success align-self-start mb-2">' + escapar(d.categoria) + '</span>' +
+                                '<div class="mb-2"><span class="badge bg-success">' + escapar(d.categoria) + '</span>' + etiquetaSolicitada +'</div>' +
                                 '<h2 class="h5 card-title fw-bold text-dark mb-2">' + escapar(d.titulo) + '</h2>' +
                                 '<p class="small text-muted flex-grow-1">' + escapar(descripcion) + '</p>' +
                                 '<p class="small text-secondary mb-3 border-top pt-2">📍 ' + escapar(d.provincia) + ' &bull; Cantidad: <strong>' + escapar(d.cantidad) + '</strong></p>' +

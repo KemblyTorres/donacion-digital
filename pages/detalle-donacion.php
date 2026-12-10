@@ -30,6 +30,7 @@ if (!$donacion) {
 }
 
 
+
 $usuario = usuarioActual();
 $yaSolicitada = false;
 $esOrganizacion = ($usuario != null && $usuario['rol'] === 'organizacion');
@@ -46,6 +47,7 @@ if ($esOrganizacion) {
     }
     $stmtCheck->close();
 }
+
 
 $colorEstado = 'bg-success';
 if ($donacion['estado'] === 'Solicitada') {
@@ -112,7 +114,7 @@ include __DIR__ . "/../includes/header.php";
             <?php if ($yaSolicitada): ?>
                 <div class="alert alert-info mb-0">Su organización ya solicitó esta donación. Puede ver su progreso en <a
                         href="mis-solicitudes.php" class="fw-bold">Mis Solicitudes</a>.</div>
-            <?php elseif ($donacion['estado'] !== 'Disponible'): ?>
+            <?php elseif ($donacion['estado'] !== 'Disponible' && $donacion['estado'] !== 'Solicitada'): ?>
                 <div class="alert alert-secondary mb-0">Esta donación ya no se encuentra disponible para nuevas solicitudes.
                 </div>
             <?php elseif ($esOrganizacion): ?>
@@ -132,7 +134,7 @@ include __DIR__ . "/../includes/header.php";
 </main>
 
 
-<?php if ($esOrganizacion && !$yaSolicitada && $donacion['estado'] === 'Disponible'): ?>
+<?php if ($esOrganizacion && !$yaSolicitada && ($donacion['estado'] === 'Disponible' || $donacion['estado'] === 'Solicitada')): ?>
     <div class="modal fade" id="modalSolicitud" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">

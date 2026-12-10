@@ -32,7 +32,7 @@ try {
     $donacion = $stmtDon->get_result()->fetch_assoc();
     $stmtDon->close();
 
-    if (!$donacion || $donacion['estado'] !== 'Disponible') {
+    if (!$donacion || ($donacion['estado'] !== 'Disponible' && $donacion['estado'] !== 'Solicitada')) {
         throw new Exception("Esta donación ya no se encuentra disponible.");
     }
 
