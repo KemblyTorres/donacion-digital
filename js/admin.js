@@ -27,6 +27,7 @@ function revisarRespuesta(json) {
         window.location.reload();
     } else {
         mostrarMensaje("danger", json.mensaje);
+        document.getElementById("mensaje").classList.add("mensaje-fijo");
         ocultarMensaje();
     }
 }

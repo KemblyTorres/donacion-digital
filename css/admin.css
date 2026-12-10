@@ -77,7 +77,7 @@
 }
 
 /* el mensaje queda visible aunque se baje en la página */
-.admin-contenido #mensaje {
+.mensaje-fijo {
     position: sticky;
     top: 16px;
     z-index: 10;

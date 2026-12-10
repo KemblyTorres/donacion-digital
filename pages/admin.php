@@ -87,7 +87,7 @@ include __DIR__ . "/../includes/header.php";
         <main class="admin-contenido">
 
             <?php if ($mensaje) { ?>
-                <div id="mensaje" class="alert alert-<?php echo $mensaje['tipo']; ?>"><?php echo e($mensaje['texto']); ?></div>
+                <div id="mensaje" class="alert alert-<?php echo $mensaje['tipo']; ?> mensaje-fijo"><?php echo e($mensaje['texto']); ?></div>
             <?php } else { ?>
                 <div id="mensaje" style="display: none;"></div>
             <?php } ?>
