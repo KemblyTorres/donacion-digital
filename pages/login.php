@@ -98,14 +98,6 @@ include __DIR__ . "/../includes/header.php";
 
             <p class="text-center mt-3"><a href="../index.php" class="small">‹ Volver al inicio</a></p>
 
-            
-            <div class="credenciales-prueba text-center">
-                <strong>Credenciales de prueba:</strong><br>
-                donante@demo.com / donor123<br>
-                org@demo.com / org12345<br>
-                admin@donacion.com / admin123
-            </div>
-
         </div>
     </main>
 

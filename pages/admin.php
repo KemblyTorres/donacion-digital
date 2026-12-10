@@ -10,7 +10,6 @@ if (isset($_SESSION['mensaje'])) {
     unset($_SESSION['mensaje']);
 }
 
-// resumen
 $resumen = $conexion->query("SELECT
     (SELECT COUNT(*) FROM usuarios) AS usuarios,
     (SELECT COUNT(*) FROM usuarios WHERE rol = 'organizacion' AND estado = 'Activo') AS organizaciones,
@@ -63,7 +62,7 @@ function fecha($fecha) {
 $titulo = "Panel de Administración";
 $raiz = "../";
 $css = array("admin.css");
-$activo = "";
+$activo = "admin";
 $scripts = array("admin.js");
 
 include __DIR__ . "/../includes/header.php";
@@ -72,7 +71,6 @@ include __DIR__ . "/../includes/header.php";
 
     <div class="admin-contenedor">
 
-        <!-- menu lateral -->
         <aside class="admin-menu">
             <p class="admin-menu-titulo">Navegación</p>
             <nav>
@@ -344,7 +342,7 @@ include __DIR__ . "/../includes/header.php";
         </main>
     </div>
 
-    <!-- ventana de confirmacion -->
+
     <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content modal-confirmar">
