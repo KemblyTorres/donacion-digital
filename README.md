@@ -52,7 +52,7 @@ Grupo 3, SC-502 Ambiente Web Cliente/Servidor, Universidad Fidélitas.
 - Integrante 1, Kembly Torres Ureña (ktorres30303@ufide.ac.cr): inicio, registro e inicio de sesión (`index.html`, `registro.html`, `login.html`, `auth.css`, `auth.js`)
 - Integrante 2, Oscar Antonio Hernández Alfaro (ohernandez50579@ufide.ac.cr): publicación y gestión de donaciones propias (`donaciones.html`, `donaciones.css`, `donaciones.js`)
 - Integrante 3, Jorge Andrés Blanco Mora (jblanco80292@ufide.ac.cr): catálogo, detalle, solicitud, mis solicitudes y perfil de la organización (`catalogo.html`, `detalle-donacion.html`, `mis-solicitudes.html`, `perfil-organizacion.html`, `catalogo.css`, `catalogo.js`)
-- Integrante 4, Nicolás González Alfaro (ngonzalez50448@ufide.ac.cr): solicitudes recibidas por el donante, panel de administración y diagrama relacional (`solicitudes-recibidas.html`, `admin.html`, `admin.css`, `admin.js`)
+- Integrante 4, Nicolás González Alfaro (ngonzalez50448@ufide.ac.cr): solicitudes recibidas por el donante, panel de administración y diagrama relacional (`solicitudes-recibidas.php`, `admin.php`, `php/admin/`, `php/recibidas/`, `admin.css`, `admin.js`, `recibidas.js`)
 
 ## Mapa del sitio
 
@@ -61,9 +61,9 @@ Grupo 3, SC-502 Ambiente Web Cliente/Servidor, Universidad Fidélitas.
 | Inicio | `index.html` |
 | Acceso | `registro.html`, `login.html` |
 | Donaciones | `catalogo.html` (búsqueda y filtros), `detalle-donacion.html` (detalle y solicitud) |
-| Panel del donante | `donaciones.html` (publicar y mis donaciones), `solicitudes-recibidas.html` |
+| Panel del donante | `donaciones.html` (publicar y mis donaciones), `solicitudes-recibidas.php` |
 | Panel de la organización | `mis-solicitudes.html`, `perfil-organizacion.html` |
-| Administrador | `admin.html` (usuarios, categorías, donaciones y solicitudes) |
+| Administrador | `admin.php` (usuarios, categorías, donaciones y solicitudes) |
 
 El diagrama relacional de tablas está en el documento IEEE del avance (Fig. 2).
 
