@@ -9,7 +9,7 @@ $titulo = "Mis donaciones";
 $raiz = "../";
 $css = array("donaciones.css");
 $activo = "donaciones";
-$scripts = array();
+$scripts = array("donaciones.js");   // JS: validaciones del formulario antes de enviarlo
 
 // Categorías: se leen de la base de datos (las administra el administrador)
 $categorias = $conexion->query("SELECT id, nombre FROM categorias ORDER BY nombre");
@@ -135,7 +135,8 @@ include "../includes/header.php";
       <p>Los campos marcados con (<span class="obligatorio">*</span>) son obligatorios.</p>
 
       <!-- Fotografía: enctype es necesario para poder enviarla -->
-      <form id="formDonacion" method="post" action="../php/donaciones/guardar.php" enctype="multipart/form-data" novalidate>
+      <!-- Validar: onsubmit llama a validarDonacion() (donaciones.js); si devuelve false, no se envía -->
+      <form id="formDonacion" method="post" action="../php/donaciones/guardar.php" enctype="multipart/form-data" novalidate onsubmit="return validarDonacion();">
         <input type="hidden" id="idDonacion" name="id" value="<?php echo $edicion['id']; ?>"> <!-- ID: de la donación (vacío = publicar) -->
 
         <div class="mb-3">
