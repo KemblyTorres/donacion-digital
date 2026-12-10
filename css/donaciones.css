@@ -52,6 +52,12 @@
     margin-top: 4px;
 }
 
+/* Obligatorio: el asterisco de los campos obligatorios en rojo */
+.obligatorio {
+    color: var(--rojo);
+    font-weight: bold;
+}
+
 
 /* Estados */
 .estado {
@@ -91,6 +97,12 @@
 .tarjeta-donacion .card-footer {
     background-color: white;
     border-top: 1px solid var(--borde);
+}
+
+/* Fotografía: todas las fotos de las tarjetas con la misma altura, recortadas sin deformarse */
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
 }
 
 .etiqueta-categoria {

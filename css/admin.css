@@ -76,6 +76,15 @@
     scroll-margin-top: 16px;
 }
 
+/* el mensaje queda visible aunque se baje en la página */
+.mensaje-fijo {
+    position: sticky;
+    top: 16px;
+    z-index: 10;
+    margin-bottom: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
 .menu-activo {
     background-color: var(--verde-fondo);
     padding: 6px 12px;

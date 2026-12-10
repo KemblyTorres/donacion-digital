@@ -12,7 +12,7 @@ if ($id_donacion <= 0) {
 
 
 $stmt = $conexion->prepare("
-    SELECT d.*, c.nombre AS categoria, u.nombre AS donante_nombre 
+    SELECT d.*, c.nombre AS categoria, u.nombre AS donante_nombre
     FROM donaciones d
     INNER JOIN categorias c ON d.categoria_id = c.id
     INNER JOIN usuarios u ON d.donante_id = u.id
@@ -30,12 +30,14 @@ if (!$donacion) {
 }
 
 
+
+$usuario = usuarioActual();
 $yaSolicitada = false;
-$esOrganizacion = (isset($_SESSION['rol']) && $_SESSION['rol'] === 'organizacion');
+$esOrganizacion = ($usuario != null && $usuario['rol'] === 'organizacion');
 
 
 if ($esOrganizacion) {
-    $id_org = isset($_SESSION['id_usuario']) ? $_SESSION['id_usuario'] : (isset($_SESSION['usuario']['id']) ? $_SESSION['usuario']['id'] : 0);
+    $id_org = $usuario['id'];
 
     $stmtCheck = $conexion->prepare("SELECT id FROM solicitudes WHERE donacion_id = ? AND organizacion_id = ?");
     $stmtCheck->bind_param("ii", $id_donacion, $id_org);
@@ -44,6 +46,16 @@ if ($esOrganizacion) {
         $yaSolicitada = true;
     }
     $stmtCheck->close();
+}
+
+
+$colorEstado = 'bg-success';
+if ($donacion['estado'] === 'Solicitada') {
+    $colorEstado = 'bg-warning text-dark';
+} else if ($donacion['estado'] === 'Aceptada') {
+    $colorEstado = 'bg-info text-dark';
+} else if ($donacion['estado'] === 'Entregada') {
+    $colorEstado = 'bg-secondary';
 }
 
 $titulo = $donacion['titulo'];
@@ -68,7 +80,7 @@ include __DIR__ . "/../includes/header.php";
     <div class="row g-4 align-items-center bg-white p-4 rounded-3 shadow-sm border">
         <div class="col-12 col-md-5">
             <?php if (!empty($donacion['fotografia'])): ?>
-                <?php $src = (strpos($donacion['fotografia'], 'http') === 0) ? $donacion['fotografia'] : "../uploads/{$donacion['fotografia']}"; ?>
+                <?php $src = (strpos($donacion['fotografia'], 'http') === 0) ? $donacion['fotografia'] : "../{$donacion['fotografia']}"; ?>
                 <img src="<?= htmlspecialchars($src) ?>" alt="<?= htmlspecialchars($donacion['titulo']) ?>"
                     class="img-fluid rounded-3 shadow-sm w-100" style="max-height: 400px; object-fit: cover;">
             <?php else: ?>
@@ -77,7 +89,7 @@ include __DIR__ . "/../includes/header.php";
         </div>
 
         <div class="col-12 col-md-7">
-            <span class="badge bg-success mb-2"><?= htmlspecialchars($donacion['estado']) ?></span>
+            <span class="badge <?= $colorEstado ?> mb-2"><?= htmlspecialchars($donacion['estado']) ?></span>
             <h1 class="h2 fw-bold text-dark"><?= htmlspecialchars($donacion['titulo']) ?></h1>
             <p class="text-secondary mt-3"><?= nl2br(htmlspecialchars($donacion['descripcion'])) ?></p>
 
@@ -102,7 +114,7 @@ include __DIR__ . "/../includes/header.php";
             <?php if ($yaSolicitada): ?>
                 <div class="alert alert-info mb-0">Su organización ya solicitó esta donación. Puede ver su progreso en <a
                         href="mis-solicitudes.php" class="fw-bold">Mis Solicitudes</a>.</div>
-            <?php elseif ($donacion['estado'] !== 'Disponible'): ?>
+            <?php elseif ($donacion['estado'] !== 'Disponible' && $donacion['estado'] !== 'Solicitada'): ?>
                 <div class="alert alert-secondary mb-0">Esta donación ya no se encuentra disponible para nuevas solicitudes.
                 </div>
             <?php elseif ($esOrganizacion): ?>
@@ -110,8 +122,8 @@ include __DIR__ . "/../includes/header.php";
                     data-bs-target="#modalSolicitud">
                     Solicitar esta donación
                 </button>
-            <?php elseif (!isset($_SESSION['rol'])): ?>
-                <div class="alert alert-warning mb-0">Debe <a href="login.html" class="fw-bold">iniciar sesión</a> como
+            <?php elseif ($usuario == null): ?>
+                <div class="alert alert-warning mb-0">Debe <a href="login.php" class="fw-bold">iniciar sesión</a> como
                     organización para solicitar este bien.</div>
             <?php else: ?>
                 <div class="alert alert-secondary mb-0">Solo las organizaciones comunitarias pueden solicitar donaciones.
@@ -122,7 +134,7 @@ include __DIR__ . "/../includes/header.php";
 </main>
 
 
-<?php if ($esOrganizacion && !$yaSolicitada && $donacion['estado'] === 'Disponible'): ?>
+<?php if ($esOrganizacion && !$yaSolicitada && ($donacion['estado'] === 'Disponible' || $donacion['estado'] === 'Solicitada')): ?>
     <div class="modal fade" id="modalSolicitud" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">

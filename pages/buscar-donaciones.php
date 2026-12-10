@@ -14,7 +14,7 @@ $sql = "SELECT d.id, d.titulo, d.descripcion, d.cantidad,
         FROM donaciones d
         INNER JOIN categorias c ON d.categoria_id = c.id
         INNER JOIN usuarios u ON d.donante_id = u.id
-        WHERE d.estado = 'Disponible'";
+        WHERE d.estado IN ('Disponible', 'Solicitada')";
 
 $tipos = "";
 $valores = [];

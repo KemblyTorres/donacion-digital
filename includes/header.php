@@ -1,12 +1,5 @@
 <?php
 
-// Encabezado común (menú según el rol). Variables que define cada página antes de incluirlo:
-//   $titulo  = título de la pestaña
-//   $raiz    = "../" si la página está en pages/, "" si está en la raíz
-//   $css     = hojas de estilo extra, ej. array("catalogo.css")
-//   $activo  = opción del menú que se resalta (catalogo, donaciones, recibidas, solicitudes)
-//   $menuSimple = (opcional) texto HTML que reemplaza al menú; lo usan login y registro
-
 require_once __DIR__ . "/sesion.php";
 
 $usuario = usuarioActual();
@@ -20,6 +13,8 @@ if ($usuario != null && $usuario['rol'] == "donante") {
     $subtitulo = "Panel del Donante";
 } else if ($usuario != null && $usuario['rol'] == "organizacion") {
     $subtitulo = "Panel de la Organización";
+} else if ($usuario != null && $usuario['rol'] == "administrador") {
+    $subtitulo = "Panel del Administrador";
 }
 
 function claseMenu($nombre, $activo) {
@@ -70,7 +65,7 @@ function claseMenu($nombre, $activo) {
                     <?php } ?>
 
                     <?php if ($usuario != null && $usuario['rol'] == "administrador") { ?>
-                        <li><a href="<?php echo $raiz; ?>pages/admin.php">Panel de administración</a></li>
+                        <li><a href="<?php echo $raiz; ?>pages/admin.php"<?php echo claseMenu("admin", $activo); ?>>Panel de administración</a></li>
                     <?php } ?>
 
                     <?php if ($usuario == null) { ?>
