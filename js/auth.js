@@ -1,14 +1,3 @@
-// Simulan la base de datos. PHP y MySQL se usan hasta el Avance 3.
-
-let usuarios = [
-    {correo: "donante@demo.com", clave: "donor123", rol: "donante"},
-    {correo: "org@demo.com", clave: "org12345", rol: "organizacion"},
-    {correo: "admin@donacion.com", clave: "admin123", rol: "administrador"}
-];
-
-
-// registro 
-
 let tipoUsuario = "";
 let errores = 0;
 
@@ -16,11 +5,15 @@ let errores = 0;
 let campos = ["nombre", "correo", "clave", "confirmar", "telefono",
               "id-organizacion", "representante"];
 
+
+// registro
+
 function elegirTipo(tipo) {
 
     tipoUsuario = tipo;
     limpiarErrores();
 
+    document.getElementById("tipo").value = tipo;
     document.getElementById("tipo-donante").className = "tipo-usuario";
     document.getElementById("tipo-organizacion").className = "tipo-usuario";
 
@@ -62,17 +55,6 @@ function mostrarError(campo, texto) {
     errores = errores + 1;
 }
 
-function correoYaRegistrado(correo) {
-
-    for (let i = 0; i < usuarios.length; i++) {
-        if (usuarios[i].correo == correo.toLowerCase()) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
 function registrar() {
 
     limpiarErrores();
@@ -89,13 +71,11 @@ function registrar() {
         mostrarError("nombre", "El nombre es requerido.");
     }
 
-   
+  
     if (correo == "") {
         mostrarError("correo", "El correo es requerido.");
     } else if (!correo.includes("@") || !correo.includes(".")) {
         mostrarError("correo", "Ingrese un correo electrónico válido.");
-    } else if (correoYaRegistrado(correo)) {
-        mostrarError("correo", "Este correo ya se encuentra registrado.");
     }
 
    
@@ -105,21 +85,21 @@ function registrar() {
         mostrarError("clave", "La contraseña debe contener al menos 8 caracteres.");
     }
 
-   
+  
     if (confirmar == "") {
         mostrarError("confirmar", "Confirme su contraseña.");
     } else if (confirmar != clave) {
         mostrarError("confirmar", "Las contraseñas no coinciden.");
     }
 
-   
+
     if (telefono == "") {
         mostrarError("telefono", "El teléfono es requerido.");
     } else if (telefono.length < 8) {
         mostrarError("telefono", "Ingrese un número de teléfono válido.");
     }
 
-  
+
     if (tipoUsuario == "organizacion") {
 
         let idOrganizacion = document.getElementById("id-organizacion").value.trim();
@@ -136,71 +116,23 @@ function registrar() {
         }
     }
 
-  
-    let alerta = document.getElementById("alerta-registro");
-
+    
     if (errores > 0) {
 
-        alerta.className = "alert-error mb-3";
+        let alerta = document.getElementById("alerta-registro");
+        alerta.className = "alert alert-danger";
         alerta.textContent = "Por favor corrija los campos marcados antes de continuar.";
         alerta.style.display = "block";
 
     } else {
 
-        alerta.className = "alert-exito mb-3";
-        alerta.textContent = "Registro exitoso. Redirigiendo al inicio de sesión...";
-        alerta.style.display = "block";
-
-        setTimeout(function () {
-            window.location.href = "login.html";
-        }, 2000);
+     
+        document.getElementById("form-registro").submit();
     }
 }
 
 
-//inicio de sesion 
-
-const MAX_INTENTOS = 3;
-
-let intentosFallidos = 0;
-let cuentaBloqueada = false;
-
-
-function paginaDelRol(rol) {
-
-    switch (rol) {
-
-        case "donante":
-            return "donaciones.html";
-
-        case "organizacion":
-            return "catalogo.html";
-
-        case "administrador":
-            return "admin.html";
-
-        default:
-            return "../index.html";
-    }
-}
-
-function nombreDelRol(rol) {
-
-    switch (rol) {
-
-        case "donante":
-            return "Donante";
-
-        case "organizacion":
-            return "Organización Social";
-
-        case "administrador":
-            return "Administrador";
-
-        default:
-            return "Usuario";
-    }
-}
+// inicio de sesion 
 
 function limpiarErroresLogin() {
 
@@ -208,22 +140,17 @@ function limpiarErroresLogin() {
     document.getElementById("login-clave").className = "form-control";
     document.getElementById("error-login-correo").textContent = "";
     document.getElementById("error-login-clave").textContent = "";
-    document.getElementById("alerta-login").style.display = "none";
 }
 
-function iniciarSesion() {
 
-    if (cuentaBloqueada == true) {
-        return;
-    }
+function validarLogin() {
 
     limpiarErroresLogin();
     errores = 0;
 
-    let correo = document.getElementById("login-correo").value.trim().toLowerCase();
+    let correo = document.getElementById("login-correo").value.trim();
     let clave = document.getElementById("login-clave").value;
 
-   
     if (correo == "") {
         mostrarError("login-correo", "El correo es requerido.");
     }
@@ -232,88 +159,7 @@ function iniciarSesion() {
         mostrarError("login-clave", "La contraseña es requerida.");
     }
 
-
-    if (errores == 0) {
-
-        let alerta = document.getElementById("alerta-login");
-        let usuarioEncontrado = null;
-
-        for (let i = 0; i < usuarios.length; i++) {
-            if (usuarios[i].correo == correo && usuarios[i].clave == clave) {
-                usuarioEncontrado = usuarios[i];
-            }
-        }
-
-        if (usuarioEncontrado == null) {
-
-         
-            intentosFallidos = intentosFallidos + 1;
-
-            if (intentosFallidos >= MAX_INTENTOS) {
-
-                cuentaBloqueada = true;
-                document.getElementById("boton-login").disabled = true;
-
-                alerta.className = "alert-aviso mb-3";
-                alerta.innerHTML = "<strong>Cuenta bloqueada temporalmente</strong><br>" +
-                    "Tu cuenta ha sido bloqueada temporalmente durante 15 minutos " +
-                    "debido a múltiples intentos de inicio de sesión fallidos.";
-
-            } else {
-
-                alerta.className = "alert-error mb-3";
-                alerta.innerHTML = "<strong>El correo electrónico o la contraseña son incorrectos.</strong><br>" +
-                    "Intentos fallidos: " + intentosFallidos + "/" + MAX_INTENTOS +
-                    ". Tras " + MAX_INTENTOS + " intentos la cuenta se bloqueará.";
-            }
-
-            alerta.style.display = "block";
-
-        } else if (estaInactivo(correo)) {
-
-            alerta.className = "alert-error mb-3";
-            alerta.innerHTML = "<strong>Cuenta desactivada.</strong><br>" +
-                "Esta cuenta fue desactivada por el administrador.";
-            alerta.style.display = "block";
-
-        } else {
-
-
-            intentosFallidos = 0;
-
-
-            sessionStorage.setItem("rol", usuarioEncontrado.rol);
-            sessionStorage.setItem("correo", usuarioEncontrado.correo);
-
-            alerta.className = "alert-exito mb-3";
-            alerta.innerHTML = "<strong>Inicio de sesión exitoso.</strong><br>" +
-                "Redirigiendo al panel de " + nombreDelRol(usuarioEncontrado.rol) + "...";
-            alerta.style.display = "block";
-
-            setTimeout(function () {
-                window.location.href = paginaDelRol(usuarioEncontrado.rol);
-            }, 2000);
-        }
-    }
-}
-
-
-// el estado lo cambia el administrador en admin.html (usuarios_app)
-function estaInactivo(correo) {
-
-    let lista = JSON.parse(localStorage.getItem("usuarios_app"));
-
-    if (lista == null) {
-        return false;
-    }
-
-    for (let i = 0; i < lista.length; i++) {
-        if (lista[i].correo == correo && lista[i].estado == "Inactivo") {
-            return true;
-        }
-    }
-
-    return false;
+    return errores == 0;
 }
 
 
@@ -321,7 +167,7 @@ function olvidoClave() {
 
     let alerta = document.getElementById("alerta-login");
 
-    alerta.className = "alert-aviso mb-3";
+    alerta.className = "alert alert-warning";
     alerta.textContent = "La recuperación de contraseña estará disponible próximamente.";
     alerta.style.display = "block";
 }
