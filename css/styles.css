@@ -316,3 +316,9 @@ a:hover {
     font-size: 12px;
     color: var(--texto-secundario);
 }
+
+.menu-activo {
+    background-color: var(--verde-fondo);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
